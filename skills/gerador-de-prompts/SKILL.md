@@ -94,10 +94,13 @@ O visual tem que parecer feito por um estúdio de design humano, não por IA:
 - Tipografia com caráter (evite usar Inter/Roboto como única fonte), hierarquia forte, combinação de fonte de títulos + fonte de texto.
 - Paleta própria e intencional; evite o gradiente roxo/azul genérico e o glassmorphism por padrão.
 - Sem emojis como ícones e sem a grade genérica de "3 cards com ícone + título + texto". Use ícones de forma comedida, ilustrações/SVGs próprios, fotografia real (deixe placeholders bem identificados e liste as fotos que eu preciso fornecer) ou elementos gráficos do próprio tema.
-- Layouts com ritmo e alguma assimetria, espaçamento generoso, composição editorial.
-- Animações com propósito: entrada suave de seções ao rolar, microinterações em botões e formulários, transições de página, estados de carregamento elegantes. Respeite `prefers-reduced-motion`.
+- Design com presença, nada miúdo: a primeira tela ocupa a altura da tela e equilibra o título com um visual grande e forte (40–60% da largura no desktop), sem áreas vazias ou elementos soltos. Texto de corpo de 18–20px, botões grandes, containers largos.
+- Nada quadrado e duro: cantos arredondados generosos, botões em pílula, imagens com máscaras curvas, divisões de seção em curva/onda, elementos sobrepostos em camadas. Retas e tabelas só como contraponto.
+- Layouts com ritmo e assimetria (CSS Grid com colunas assimétricas), cada seção com um visual protagonista, tudo alinhado a algo.
+- Animações com propósito: entrada suave de seções ao rolar, microinterações em botões e formulários, transições de página, estados de carregamento elegantes. Respeite `prefers-reduced-motion`. O conteúdo deve continuar visível se o JavaScript ou a animação falharem.
 - Textos reais e específicos do negócio; nada de "Desbloqueie o poder de..." ou lorem ipsum.
 - Totalmente responsivo e acessível (contraste, foco visível, navegação por teclado).
+- Antes de considerar o visual pronto, abra a página em 1440px e 390px, tire capturas de cada seção e corrija vazios, elementos soltos e seções em branco.
 ```
 
 ## Ajustes por tipo de projeto
