@@ -1,0 +1,11 @@
+{
+  "name": "gerador-de-prompts",
+  "owner": { "name": "Leo300609", "url": "https://github.com/Leo300609" },
+  "plugins": [
+    {
+      "name": "gerador-de-prompts",
+      "source": "./",
+      "description": "Transforma uma ideia curta em um prompt completo para construir software: documentação antes do código, segurança em primeiro lugar, infraestrutura de rede, testes em cada etapa e design com cara humana."
+    }
+  ]
+}
