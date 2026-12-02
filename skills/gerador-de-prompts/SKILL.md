@@ -21,16 +21,16 @@ Todo prompt gerado carrega estes pilares, adaptados ao tema pedido. Eles existem
 ## Como montar o prompt
 
 ### Passo 1: Entender o tema
-Extraia do pedido: o que é o produto, para quem é, e o tipo (site institucional, sistema web, API, app mobile, automação...). Se o pedido for ambíguo a ponto de mudar a arquitetura (ex.: "um app" sem dizer se é web ou mobile), escolha a opção mais provável e declare a suposição no topo do prompt, em vez de interrogar o usuário. Só pergunte se for realmente impossível seguir.
+Extraia do pedido: o que é o produto, para quem é, e o tipo (site institucional, sistema web, API, app mobile, automação...). Se o pedido for ambíguo a ponto de mudar a arquitetura (ex.: "um app" sem dizer se é web ou mobile), escolha a opção mais provável e registre a suposição na seção "Contexto" do prompt (a IA executora precisa saber dela), em vez de interrogar o usuário. Só pergunte se for realmente impossível seguir.
 
 ### Passo 2: Escolher uma stack sensata
-Sugira uma stack moderna e coerente com o tipo de projeto, justificando em uma linha. Deixe explícito que a IA executora pode propor alternativa se tiver motivo técnico.
+Sugira uma stack moderna e coerente com o tipo de projeto, justificando em uma linha. Ela vai no fim da seção "Contexto" do prompt, com a observação de que a IA executora pode propor alternativa se tiver motivo técnico.
 
 ### Passo 3: Escrever o prompt usando o modelo abaixo
 Adapte cada seção ao tema: requisitos, regras de negócio, ameaças e infraestrutura precisam ser **específicos do domínio pedido**, não genéricos. Um prompt para clínica médica fala de prontuário, sigilo e LGPD de dados sensíveis; um para e-commerce fala de pagamento, estoque e fraude. Escreva exemplos concretos de requisitos e regras para dar o tom, e peça para a IA completar.
 
 ### Passo 4: Entregar
-Entregue o prompt dentro de um único bloco de código (` ```markdown `) para o usuário copiar fácil. Antes do bloco, uma linha dizendo o que foi assumido. Depois do bloco, no máximo 2 linhas sugerindo ajustes opcionais. Nada de explicação longa.
+Entregue o prompt dentro de um único bloco de código (` ```markdown `) para o usuário copiar fácil. Antes do bloco, uma frase curta resumindo o que foi assumido (para o usuário corrigir se quiser; o detalhe fica dentro do prompt). Depois do bloco, no máximo duas sugestões curtas de ajuste opcional. Nada de explicação longa.
 
 ## Modelo do prompt gerado
 
@@ -41,6 +41,8 @@ Use esta estrutura (em português, a menos que o usuário peça outro idioma):
 
 ## Contexto
 [Quem usa, que problema resolve, escala esperada. Suposições feitas.]
+
+Stack sugerida: [stack + justificativa em uma linha. Se tiver motivo técnico para outra, proponha antes de começar.]
 
 ## Como você vai trabalhar
 Você vai conduzir este projeto em fases. **Não escreva nenhuma linha de código de aplicação antes de concluir e me apresentar a Fase 1.** Ao final de cada fase:
@@ -91,7 +93,7 @@ O visual tem que parecer feito por um estúdio de design humano, não por IA:
 - Direção visual com personalidade própria, coerente com a marca/tema [sugira uma direção concreta para este projeto].
 - Tipografia com caráter (evite usar Inter/Roboto como única fonte), hierarquia forte, combinação de fonte de títulos + fonte de texto.
 - Paleta própria e intencional; evite o gradiente roxo/azul genérico e o glassmorphism por padrão.
-- Sem emojis como ícones e sem a grade genérica de "3 cards com ícone + título + texto". Use ícones de forma comedida, ilustrações/SVGs próprios, fotografia real ou elementos gráficos do próprio tema.
+- Sem emojis como ícones e sem a grade genérica de "3 cards com ícone + título + texto". Use ícones de forma comedida, ilustrações/SVGs próprios, fotografia real (deixe placeholders bem identificados e liste as fotos que eu preciso fornecer) ou elementos gráficos do próprio tema.
 - Layouts com ritmo e alguma assimetria, espaçamento generoso, composição editorial.
 - Animações com propósito: entrada suave de seções ao rolar, microinterações em botões e formulários, transições de página, estados de carregamento elegantes. Respeite `prefers-reduced-motion`.
 - Textos reais e específicos do negócio; nada de "Desbloqueie o poder de..." ou lorem ipsum.
