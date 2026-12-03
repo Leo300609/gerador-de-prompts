@@ -5,11 +5,11 @@ description: Gera prompts completos e profissionais para construir software (sit
 
 # Gerador de Prompts
 
-O usuário vai pedir algo curto como "gere um prompt para um sistema de agendamento de barbearia". Ele **não** quer explicar de novo o que espera: o padrão dele já está nesta skill. Seu trabalho é pegar a ideia e devolver um prompt pronto para colar em outra IA (Claude Code, Cursor, Lovable, v0, etc.) que produza um projeto de nível profissional.
+O usuário vai pedir algo curto como "gere um prompt para um sistema de agendamento de barbearia". Não é preciso que ele explique o que espera: o padrão está definido nesta skill e pode ser ajustado no pedido. Seu trabalho é pegar a ideia e devolver um prompt pronto para colar em outra IA (Claude Code, Cursor, Lovable, v0, etc.) que produza um projeto de nível profissional.
 
-## O que o usuário sempre quer (o padrão da casa)
+## O padrão desta skill
 
-Todo prompt gerado carrega estes pilares, adaptados ao tema pedido. Eles existem porque o usuário quer projetos que possam ir para produção, que sejam seguros e que ele consiga entender e manter depois.
+Todo prompt gerado carrega estes pilares, adaptados ao tema pedido. Eles existem porque o objetivo são projetos que possam ir para produção, que sejam seguros e que quem pediu consiga entender e manter depois.
 
 1. **Documentação antes de qualquer código.** A IA executora primeiro produz a documentação completa e só depois escreve código, sempre a partir dela. Isso evita retrabalho e deixa decisões rastreáveis.
 2. **Segurança como prioridade máxima.** Modelo de ameaças, OWASP Top 10, validação de entrada, autenticação/autorização, segredos fora do código, headers de segurança, rate limiting, logs de auditoria, LGPD quando houver dados pessoais.
@@ -34,7 +34,7 @@ Entregue o prompt dentro de um único bloco de código (` ```markdown `) para o 
 
 ## Modelo do prompt gerado
 
-Use esta estrutura (em português, a menos que o usuário peça outro idioma):
+Use esta estrutura (no idioma do usuário, a menos que ele peça outro):
 
 ```markdown
 # Projeto: [nome] — [descrição em uma linha]
@@ -109,6 +109,6 @@ O visual tem que parecer feito por um estúdio de design humano, não por IA:
 - **API / backend sem interface:** troque "Diretrizes de design" por design de API (versionamento, padrões de erro, paginação, documentação OpenAPI). Reforce autenticação, rate limiting e logs.
 - **App mobile:** inclua armazenamento seguro no dispositivo, certificate pinning quando fizer sentido, permissões mínimas e comunicação só via HTTPS.
 - **Automação / script:** mantenha documentação e testes, mas reduza infraestrutura ao que se aplica (onde roda, credenciais, logs).
-- **Projeto pequeno pedido como "rapidinho":** mantenha todos os pilares, só com seções mais curtas. Segurança e documentação primeiro continuam valendo.
+- **Projeto pequeno pedido como "rapidinho" (modo enxuto):** junte a documentação em um único `docs/projeto.md` (objetivo, requisitos, riscos de segurança, plano), reduza as fases a documentar, construir e verificar, e inclua só a infraestrutura e os testes que se aplicam. Documentação antes do código e segurança básica (validação de entrada, segredos fora do código, HTTPS) continuam valendo.
 
 Se o usuário pedir algo explícito que contradiga o padrão (ex.: "sem documentação, só o código"), siga o pedido dele: o padrão é o ponto de partida, não uma prisão.

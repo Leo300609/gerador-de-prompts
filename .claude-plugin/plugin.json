@@ -1,6 +1,6 @@
 {
   "name": "gerador-de-prompts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Transforma uma ideia curta em um prompt completo para construir software: documentação antes do código, segurança em primeiro lugar, infraestrutura de rede, testes em cada etapa e design com cara humana.",
   "author": { "name": "Leo300609", "url": "https://github.com/Leo300609" },
   "homepage": "https://github.com/Leo300609/gerador-de-prompts",
